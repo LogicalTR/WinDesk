@@ -9,6 +9,8 @@
 
 Güncellemek için **Ayarlar → Güncellemeleri denetle** yolunu izleyin veya `WinDesk-Setup-0.7.15-x64.exe` dosyasını indirin. Mevcut gruplar ve kısayollar korunur.
 
+**İmza bilgisi** — Bu sürümün EXE ve Setup dosyaları Authenticode ile imzalanmadı. Windows bilinmeyen yayıncı uyarısı gösterebilir. Dosyaların bütünlüğünü `SHA256SUMS.txt` ile kontrol edebilirsiniz. [İmzalama politikası](https://github.com/LogicalTR/WinDesk/blob/v0.7.15/CODE_SIGNING.md)
+
 # WinDesk 0.7.14
 
 Ctrl + Shift'in zamanla çalışmayı bırakması ve masaüstüne dönen panel başlıklarının kaybolması düzeltildi.

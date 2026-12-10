@@ -4,7 +4,7 @@ Status: integration prepared; SignPath Foundation acceptance and production
 configuration are pending. Existing unsigned releases remain unsigned. This
 page does not claim that signing has already been provided.
 
-Releases 0.7.13 and 0.7.14 are maintainer-approved unsigned exceptions while production
+Releases 0.7.13, 0.7.14 and 0.7.15 are maintainer-approved unsigned exceptions while production
 signing is pending. Their applications and installers have no Authenticode
 publisher signature. This exception does not enable unsigned publication in
 the standard release scripts or change the planned signing requirements below.
