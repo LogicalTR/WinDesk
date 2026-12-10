@@ -95,14 +95,17 @@ public partial class App : Application
             MessageBox.Show($"Düzen okunamadı; dosyanıza dokunulmadı.\n\n{_store.FilePath}\n\n{ex.Message}", "WinDesk", MessageBoxButton.OK, MessageBoxImage.Warning);
             Shutdown(1); return;
         }
+        LoadNotes(dataDirectory);
         _desktop = new DesktopWindows(() => _windows.Values, () => DesktopStatusChanged?.Invoke());
         RebuildPanels();
+        RefreshNotes(DateTimeOffset.Now);
         try { _panelHotkey = new PanelHotkey(() => Dispatcher.BeginInvoke(TogglePanelLayer)); }
         catch (System.ComponentModel.Win32Exception ex) { Trace.WriteLine($"WinDesk panel hotkey: {ex}"); }
         _commands = new SingleInstanceCommands(command => Dispatcher.BeginInvoke(() => ExecuteCommand(command)));
         var trayMenu = new Forms.ContextMenuStrip();
         trayMenu.Items.Add("Ayarlar", null, (_, _) => Dispatcher.Invoke(OpenManager));
         trayMenu.Items.Add("Yeni panel", null, (_, _) => Dispatcher.Invoke(CreatePanel));
+        trayMenu.Items.Add("Yeni not", null, (_, _) => Dispatcher.Invoke(() => EditNote()));
         trayMenu.Items.Add("Panelleri gizle / göster", null, (_, _) => Dispatcher.Invoke(TogglePanels));
         trayMenu.Items.Add("Öne getir / arkaya gönder (Ctrl + Shift)", null, (_, _) => Dispatcher.Invoke(TogglePanelLayer));
         trayMenu.Items.Add(new Forms.ToolStripSeparator());
@@ -181,7 +184,7 @@ public partial class App : Application
 
     private void ShowPanel(PanelModel panel)
     {
-        var window = new DesktopPanel(new[] { panel });
+        var window = new DesktopPanel(new[] { panel }, showNotes: _windows.Count == 0);
         _windows.Add(panel.Id, window);
         if (PanelsHidden) window.Hide();
         _desktop?.Synchronize();
@@ -195,10 +198,11 @@ public partial class App : Application
         CancelPanelDrag();
         foreach (var window in _windows.Values) window.Close();
         _windows.Clear();
+        var notesHost = Workspace.Stacks.FirstOrDefault()?.Id ?? Workspace.Panels.FirstOrDefault()?.Id;
         foreach (var panel in Workspace.Panels.Where(p => p.StackId is null))
-            _windows.Add(panel.Id, new DesktopPanel(new[] { panel }));
+            _windows.Add(panel.Id, new DesktopPanel(new[] { panel }, showNotes: panel.Id == notesHost));
         foreach (var stack in Workspace.Stacks)
-            _windows.Add(stack.Id, new DesktopPanel(Workspace.Panels.Where(p => p.StackId == stack.Id), stack));
+            _windows.Add(stack.Id, new DesktopPanel(Workspace.Panels.Where(p => p.StackId == stack.Id), stack, stack.Id == notesHost));
         if (PanelsHidden) foreach (var window in _windows.Values) window.Hide();
         _desktop?.Synchronize();
     }
@@ -439,5 +443,5 @@ public partial class App : Application
     }
 
     protected override void OnExit(ExitEventArgs e)
-    { _panelHotkey?.Dispose(); _commands?.Dispose(); _desktop?.Dispose(); _tray?.Dispose(); _mutex?.Dispose(); base.OnExit(e); }
+    { _noteTimer.Stop(); _panelHotkey?.Dispose(); _commands?.Dispose(); _desktop?.Dispose(); _tray?.Dispose(); _mutex?.Dispose(); base.OnExit(e); }
 }

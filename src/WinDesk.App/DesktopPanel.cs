@@ -65,16 +65,19 @@ public sealed class DesktopPanel : UserControl, IDisposable
         DesktopNative.GetWindowRect(_draggedSectionId.HasValue ? _dragPreview?.Handle ?? IntPtr.Zero : Handle, out bounds);
     internal Guid? ActiveSectionId { get; private set; }
     internal int? SectionDropIndex { get; private set; }
-    internal double ClosedHeight => 2 + _models.Count * 44;
+    internal NotesFooter? Footer { get; }
+    private double FrameHeight => 2 + (Footer?.Height ?? 0);
+    internal double ClosedHeight => FrameHeight + _models.Count * 44;
     internal double ScreenX => _screenX;
     internal double ScreenY => _screenY;
     private double SavedX { get => _stack?.X ?? _models[0].X; set { if (_stack is not null) _stack.X = value; else _models[0].X = value; } }
     private double SavedY { get => _stack?.Y ?? _models[0].Y; set { if (_stack is not null) _stack.Y = value; else _models[0].Y = value; } }
 
-    internal DesktopPanel(IEnumerable<PanelModel> models, PanelStack? stack = null)
+    internal DesktopPanel(IEnumerable<PanelModel> models, PanelStack? stack = null, bool showNotes = false)
     {
         _models = models.ToList(); _stack = stack;
         _screenX = SavedX; _screenY = SavedY;
+        if (showNotes) Footer = new NotesFooter(this);
         Width = 336; Height = ClosedHeight;
         Foreground = ManagerWindow.Brush("#EDF1F7");
         FontFamily = new FontFamily("Segoe UI");
@@ -84,11 +87,14 @@ public sealed class DesktopPanel : UserControl, IDisposable
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
+        var dock = new DockPanel();
+        if (Footer != null) { DockPanel.SetDock(Footer, Dock.Bottom); dock.Children.Add(Footer); }
+        dock.Children.Add(_viewport);
         _frame = new Border
         {
             Background = ManagerWindow.Brush("#F21A2230"), BorderBrush = ManagerWindow.Brush("#465568"),
             BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), ClipToBounds = true,
-            Child = _viewport
+            Child = dock
         };
         _dropHint = new Border
         {
@@ -105,6 +111,7 @@ public sealed class DesktopPanel : UserControl, IDisposable
             var section = new PanelSection(model, this);
             _sections.Add(section); _sectionsLayout.Children.Add(section);
         }
+        Footer?.UseScrollTemplate((ControlTemplate)_sections[0].FindResource("ItemScrollViewer"));
         ApplyExpandedState(animate: false);
         _openTimer.Tick += (_, _) => { _openTimer.Stop(); if (_pendingSection is Guid id) Expand(id); };
         _closeTimer.Tick += (_, _) => { _closeTimer.Stop(); if (!IsMouseOver && !_dragging && !_anotherPanelDragging && !_dialogOpen && _openMenus == 0) Collapse(); };
@@ -261,7 +268,7 @@ public sealed class DesktopPanel : UserControl, IDisposable
     {
         foreach (var section in _sections)
             section.SetExpanded(section.Model.IsPinned || section.Model.Id == ActiveSectionId || section.Model.Id == _shortcutSourceSectionId, animate);
-        double targetHeight = 2 + _sections.Sum(s => s.Model.IsPinned || s.Model.Id == ActiveSectionId || s.Model.Id == _shortcutSourceSectionId ? s.OpenHeight : 44);
+        double targetHeight = FrameHeight + _sections.Sum(s => s.Model.IsPinned || s.Model.Id == ActiveSectionId || s.Model.Id == _shortcutSourceSectionId ? s.OpenHeight : 44);
         ClampPosition(targetHeight);
     }
 
@@ -280,10 +287,18 @@ public sealed class DesktopPanel : UserControl, IDisposable
         if (!IsMouseOver) QueueCollapse();
     }
 
+    internal void RefreshFooter(DateTimeOffset now)
+    {
+        if (_closed || Footer == null) return;
+        Footer.Refresh(now);
+        ClampPosition(FrameHeight + _sections.Sum(s => s.Height));
+        UpdateSize();
+    }
+
     internal void UpdateSize()
     {
         if (_closed || _sections.Count == 0) return;
-        double fullHeight = 2 + _sections.Sum(s => s.Height);
+        double fullHeight = FrameHeight + _sections.Sum(s => s.Height);
         double maximumHeight = MaximumHeight;
         _viewport.VerticalScrollBarVisibility = fullHeight > maximumHeight
             ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;

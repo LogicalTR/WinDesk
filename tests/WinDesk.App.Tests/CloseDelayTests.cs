@@ -20,7 +20,7 @@ internal static class CloseDelayTests
         protected override void OnStartup(StartupEventArgs e) { }
     }
 
-    internal static void Run(Action<bool, string> check)
+    internal static App CreateTestApp()
     {
         var app = new TestApp();
         var xaml = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "AppStyles.xaml"));
@@ -30,6 +30,13 @@ internal static class CloseDelayTests
         app.Resources = (ResourceDictionary)System.Windows.Markup.XamlReader.Parse(resources.ToString());
         var workspace = Workspace.CreateDefault();
         typeof(App).GetProperty(nameof(App.Workspace))!.SetValue(app, workspace);
+        app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        return app;
+    }
+
+    internal static void Run(Action<bool, string> check)
+    {
+        var app = CreateTestApp();
         Exception? failure = null;
         Dispatcher.CurrentDispatcher.InvokeAsync(async () => {
             try { await Run(app, check); }

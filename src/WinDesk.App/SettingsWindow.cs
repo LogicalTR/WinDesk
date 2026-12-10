@@ -10,6 +10,8 @@ internal sealed class SettingsWindow : Window
 {
     private readonly DispatcherTimer _saveTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private readonly Button _visibility;
+    private readonly Slider _delay;
+    private readonly Button _backup;
     private readonly TextBlock _status;
     private readonly UpdatePanel _updates = new();
     private App Controller => App.CurrentApp;
@@ -27,7 +29,7 @@ internal sealed class SettingsWindow : Window
         var duration = new TextBlock { Foreground = ManagerWindow.Brush("#73D9C3"), HorizontalAlignment = HorizontalAlignment.Right };
         DockPanel.SetDock(duration, Dock.Right); heading.Children.Add(duration);
         heading.Children.Add(new TextBlock { Text = "Otomatik kapanma", FontWeight = FontWeights.SemiBold }); body.Children.Add(heading);
-        var slider = new Slider { Minimum = 200, Maximum = 2000, TickFrequency = 50, IsSnapToTickEnabled = true,
+        var slider = _delay = new Slider { Minimum = 200, Maximum = 2000, TickFrequency = 50, IsSnapToTickEnabled = true,
             Value = Controller.Workspace.CloseDelayMs, Margin = new Thickness(0, 14, 0, 10) };
         System.Windows.Automation.AutomationProperties.SetName(slider, "Panel kapanma gecikmesi");
         duration.Text = $"{slider.Value / 1000:0.00} saniye";
@@ -45,6 +47,14 @@ internal sealed class SettingsWindow : Window
         _visibility.Click += (_, _) => Controller.TogglePanels(); body.Children.Add(_visibility);
         _status = new TextBlock { FontSize = 11, Foreground = ManagerWindow.Brush("#A4AFC1"), TextWrapping = TextWrapping.Wrap }; body.Children.Add(_status);
         body.Children.Add(new TextBlock { Text = $"WinDesk {typeof(App).Assembly.GetName().Version?.ToString(3)}", FontSize = 11, Foreground = ManagerWindow.Brush("#75859B"), Margin = new Thickness(0, 8, 0, 0) });
+        body.Children.Add(new TextBlock { Text = "Notlar ve masaüstü düzeni", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 18, 0, 6) });
+        body.Children.Add(new TextBlock { Text = "Yedek, not metinlerini ve kısayolları şifrelemeden saklar. Hedef dosyaları içermez.", TextWrapping = TextWrapping.Wrap, Foreground = ManagerWindow.Brush("#B9C5D6") });
+        var actions = new WrapPanel { Margin = new Thickness(0, 10, 0, 0) };
+        _backup = new Button { Content = "Yedekle", Margin = new Thickness(0, 0, 8, 0) };
+        _backup.Click += (_, _) => Controller.Backup(this, false);
+        var restore = new Button { Content = "Geri yükle" };
+        restore.Click += (_, _) => { _saveTimer.Stop(); Controller.Save(); Controller.Backup(this, true); };
+        actions.Children.Add(_backup); actions.Children.Add(restore); body.Children.Add(actions);
         body.Children.Add(_updates);
         MaxHeight = Math.Max(250, SystemParameters.WorkArea.Height - 32);
         Content = new ScrollViewer { Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
@@ -54,7 +64,12 @@ internal sealed class SettingsWindow : Window
     }
 
     private void Refresh()
-    { _visibility.Content = Controller.PanelsHidden ? "Panelleri göster" : "Panelleri gizle"; _status.Text = Controller.DesktopStatus; }
+    {
+        _visibility.Content = Controller.PanelsHidden ? "Panelleri göster" : "Panelleri gizle";
+        _status.Text = Controller.DesktopStatus;
+        _delay.Value = Controller.Workspace.CloseDelayMs;
+        _backup.IsEnabled = Controller.NotesAvailable;
+    }
 
     private void OnClosing(object? sender, CancelEventArgs e)
     {

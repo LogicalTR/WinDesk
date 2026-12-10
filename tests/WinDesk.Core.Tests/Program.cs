@@ -181,6 +181,39 @@ try
     var sortedReload = store.Load();
     Check(sortedReload.Panels.Where(p => p.StackId == sortStack.Id).Select(p => p.Id).SequenceEqual(new[] { sortA.Id, sortC.Id, sortB.Id }) && sortedReload.Panels.Single(p => p.Id == sortC.Id).IsPinned,
         "The reordered group titles and pin state survive a save and restart");
+    var notes = new NoteStore(directory);
+    var book = notes.Load(out var recovered);
+    Check(!recovered && !book.Active().Any(), "First run starts with no notes");
+    var now = DateTimeOffset.UtcNow;
+    var due = new Note { Text = "İş görüşmesi", Due = now, Floating = true, X = -250, Y = 200 };
+    var later = due.Snooze(now, 10);
+    book.Notes.AddRange(new[] { new Note { Text = "Zamansız" }, due, new Note { Text = "Geçmiş", Due = now, Completed = now } });
+    notes.Save(book);
+    Check(book.Active().First() == due && book.Active().Count() == 2 && due.IsDue(now), "Overdue notes precede untimed notes, history stays separate");
+    book.Notes[1] = later;
+    notes.Save(book);
+    var saved = notes.Load(out recovered).Active().First();
+    Check(!recovered && saved == later && !saved.IsDue(now.AddMinutes(9)) && saved.IsDue(now.AddMinutes(10)), "Snooze and floating coordinates survive restart");
+    File.WriteAllText(notes.FilePath, "{");
+    Check(notes.Load(out recovered).Active().First() == due && recovered && File.Exists(notes.BackupPath), "Corruption recovers previous revision");
+    Check(notes.Load(out recovered).Active().First() == due && !recovered, "Recovery repairs the primary file");
+    var invalidNotes = new NoteBook { Notes = new() { due, due } };
+    rejected = false;
+    try { notes.Save(invalidNotes); } catch (InvalidDataException) { rejected = true; }
+    Check(rejected && notes.Load(out _).Notes.Count == 3, "Invalid notes never replace a good file");
+    var export = Path.Combine(directory, "backup.windesk");
+    var layout = Workspace.CreateDefault();
+    var link = Path.Combine(directory, "private.url");
+    File.WriteAllText(link, "[InternetShortcut]");
+    layout.Panels[0].Items.Add(new ShortcutModel { Name = "Adres", OwnedShortcutPath = link, Path = link });
+    WorkspaceBackup.Export(export, layout, book, directory);
+    var imported = WorkspaceBackup.Read(export);
+    var restoreFolder = Path.Combine(directory, "restored");
+    imported.RestoreLinks(restoreFolder);
+    var restoredLink = imported.Layout.Panels[0].Items.Single();
+    Check(Path.GetDirectoryName(restoredLink.Path) == restoreFolder && restoredLink.OwnedShortcutPath == restoredLink.Path &&
+        File.ReadAllText(restoredLink.Path) == File.ReadAllText(link) && imported.Notebook.Notes.SequenceEqual(book.Notes),
+        "Portable backup remaps owned links and preserves notes and history");
     UpdateTests.Run(Check, directory).GetAwaiter().GetResult();
     ByBrowserDownloadTests.Run(Check, directory).GetAwaiter().GetResult();
     Console.WriteLine($"{assertions} assertions passed.");

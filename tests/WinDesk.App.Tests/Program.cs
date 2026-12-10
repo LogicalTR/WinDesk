@@ -66,6 +66,7 @@ internal static class Program
             throw new ArgumentException("UI tests require an isolated --data-dir and --quiet.");
         int exitCode = 0;
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.ConsoleTraceListener());
+        if (args.Contains("--notes-test")) return NoteTests.RunIsolated(Check, args[Array.IndexOf(args, "--data-dir") + 1]);
         var app = new App();
         app.InitializeComponent();
         if (args.Contains("--interactive-drag-test"))
@@ -109,20 +110,20 @@ internal static class Program
                 Check(!app.Windows.OfType<Window>().Any(w => w.Title.StartsWith("WinDesk ·")), "Panels are not WPF top-level windows or Alt-Tab entries");
                 panel.Hide(); // Keep real pointer activity independent of this dispatcher test.
                 await Task.Delay(100);
-                Check(Math.Abs(panel.Height - 46) < 1, "Panels start as compact title bars");
+                Check(Math.Abs(panel.Height - 88) < 1, "Panels start as compact title bars");
                 panel.HoverSection(first.Id);
                 await Task.Delay(360);
                 Check(panel.Height > 100, "Mouse-enter event opens the panel after its delay");
                 panel.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseLeaveEvent });
                 await Task.Delay(900);
-                Check(Math.Abs(panel.Height - 46) < 1, "Mouse-leave event collapses the panel after its delay");
+                Check(Math.Abs(panel.Height - 88) < 1, "Mouse-leave event collapses the panel after its delay");
                 panel.HoverSection(first.Id);
                 panel.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, 0) { RoutedEvent = Mouse.MouseLeaveEvent });
                 await Task.Delay(300);
-                Check(Math.Abs(panel.Height - 46) < 1, "Brief pointer crossings do not flash the panel open");
+                Check(Math.Abs(panel.Height - 88) < 1, "Brief pointer crossings do not flash the panel open");
                 panel.Expand();
                 await Task.Delay(900);
-                Check(Math.Abs(panel.Height - 46) < 1, $"Show action also returns to a title bar when the pointer is elsewhere (height={panel.Height:F1}, active={panel.ActiveSectionId}, pointerOver={panel.IsMouseOver}, delay={app.Workspace.CloseDelayMs})");
+                Check(Math.Abs(panel.Height - 88) < 1, $"Show action also returns to a title bar when the pointer is elsewhere (height={panel.Height:F1}, active={panel.ActiveSectionId}, pointerOver={panel.IsMouseOver}, delay={app.Workspace.CloseDelayMs})");
                 panel.Show();
                 DesktopNative.GetWindowRect(panel.Handle, out var rect);
                 var cover = new Window { Title = "WinDesk integration test", Width = 500, Height = 400, ShowActivated = true, ShowInTaskbar = false, Background = Brushes.DarkSlateGray };
@@ -170,20 +171,20 @@ internal static class Program
                 var combined = app.Workspace.Combine(new[] { first.Id, second.Id }, "Akordiyon testi");
                 app.RebuildPanels();
                 var accordion = app.DesktopPanels.Single();
-                Check(accordion.ClosedHeight == 90 && accordion.Handle != IntPtr.Zero, "Two groups share one desktop HWND and two compact headers");
+                Check(accordion.ClosedHeight == 132 && accordion.Handle != IntPtr.Zero, "Two groups share one desktop HWND and two compact headers");
                 accordion.Hide(); accordion.Expand(first.Id);
                 await Task.Delay(350);
-                Check(accordion.ActiveSectionId == first.Id && Math.Abs(accordion.Height - 232) < 2, "First accordion section expands inside the shared area");
+                Check(accordion.ActiveSectionId == first.Id && Math.Abs(accordion.Height - 274) < 2, "First accordion section expands inside the shared area");
                 accordion.Expand(second.Id);
                 await Task.Delay(350);
-                Check(accordion.ActiveSectionId == second.Id && Math.Abs(accordion.Height - 232) < 2, "Opening another section closes the previous one without growing a second body");
+                Check(accordion.ActiveSectionId == second.Id && Math.Abs(accordion.Height - 274) < 2, "Opening another section closes the previous one without growing a second body");
                 accordion.MoveTo(300, 160); accordion.CapturePosition();
                 Check(combined.X == 300 && combined.Y == 160, "Dragging a combined area moves all sections through one shared position");
                 accordion.Collapse(); await Task.Delay(250);
-                Check(Math.Abs(accordion.Height - 90) < 1, "Closing an accordion keeps every group header visible");
+                Check(Math.Abs(accordion.Height - 132) < 1, "Closing an accordion keeps every group header visible");
                 DesktopNative.GetWindowRect(accordion.Handle, out var collapsedBounds);
-                Check(collapsedBounds.Bottom - collapsedBounds.Top == (int)Math.Ceiling(90 * DesktopNative.GetDpiForWindow(accordion.Handle) / 96.0),
-                    "The native accordion window shrinks to exactly its visible headers");
+                Check(collapsedBounds.Bottom - collapsedBounds.Top == (int)Math.Ceiling(132 * DesktopNative.GetDpiForWindow(accordion.Handle) / 96.0),
+                    "The native accordion window shrinks to exactly its visible headers and notes footer");
                 string previewDirectory = args[Array.IndexOf(args, "--data-dir") + 1];
                 WritePreview(accordion, Path.Combine(previewDirectory, "accordion-closed.png"));
                 first.AddPaths(new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe") });
@@ -229,7 +230,7 @@ internal static class Program
                     await Task.Delay(250);
                     Check(app.Workspace.Stacks.Count == 1 && app.DesktopPanels.Count() == 1 && app.Workspace.Stacks[0].X == 600 && app.Workspace.Stacks[0].Y == 250,
                         "A completed header drag creates one accordion at the destination position");
-                    Check(app.Workspace.Panels.Sum(p => p.Items.Count) == 2 && app.DesktopPanels.Single().ClosedHeight == 90,
+                    Check(app.Workspace.Panels.Sum(p => p.Items.Count) == 2 && app.DesktopPanels.Single().ClosedHeight == 132,
                         "Drag-created accordion retains both headers and all shortcuts");
                 }
                 finally { app.WindowAtPoint = DesktopNative.WindowFromPoint; }

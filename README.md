@@ -2,15 +2,25 @@
 
 Windows 10 ve 11 için C# / WPF ile geliştirilen kişisel masaüstü düzenleyici. Gruplar normalde Explorer'ın masaüstü katmanında yaşar. **Ctrl + Shift** ile tüm pencerelerin önüne getirilebilir ve tekrar aynı kısayolla masaüstüne gönderilebilir. Gruplar isteğe bağlı olarak tek bir akordiyon alanında birleştirilebilir.
 
+## Notlar ve hatırlatmalar
+
+**NOTLAR** ilk birleşik alanın altında sabit kalır. Birleşik alan yoksa ilk panelde görünür. İlk üç not görünür, devamına kaydırarak ulaşılır. **+** veya saat yanındaki WinDesk menüsünden **Yeni not** ile ekleyin. Metne çift tıklayarak düzenleyin, renkli daireyle tamamlayın. Geçmiş simgesinden tamamlananları görüntüleyip hatırlatma olmadan geri alabilirsiniz.
+
+**Hatırlat** ile süre veya yerel tarih ve saat seçin. Süre dolunca sarı kart panelde ve ekranın sağ altında görünür. **10 dk ertele** yanındaki ok 5 ve 15 dakika seçeneklerini de açar. Aynı anda gelen uyarılar en eskiden başlayarak sırayla gösterilir. WinDesk kapalıyken uyarı gösteremez. Kaçırılanlar sonraki açılışta görünür.
+
+Metni panel dışına sürükleyin veya sağ tıklayıp **Ayrı pencerede göster** seçin. Üstte tutma ve pencere konumu saklanır. Penceredeki **×** notu listede tutar.
+
+Notlar ve geçmiş yerel WinDesk klasöründeki `notes.json` dosyasına kaydedilir. `notes.bak` son yedektir. **Ayarlar → Yedekle / Geri yükle** düzeni, notları ve özel kısayol kopyalarını birlikte taşır. Açılan programlar ve hedef dosyalar yedeğe dahil edilmez. Notlar ve yedekler şifrelenmez.
+
 ## Çalıştırma
 
-[GitHub Releases](https://github.com/LogicalTR/WinDesk/releases/latest) yayımlanmış sürümleri içerir. Bu kaynak sürümünün kurucusu **WinDesk-Setup-0.7.14-x64.exe** dosyasıdır. Türkçe kurucu yalnız mevcut kullanıcıya kurar; masaüstü/Başlat kısayollarını, klasik sağ tık menüsünü ve isteğe bağlı Windows başlangıcını hazırlar. Hedef sistem Windows 10 22H2 (19045) ve üzeri, x64'tür. Yayın paketi .NET çalışma zamanını içerir. Windows 10 22H2 üzerinde gerçek sanal makine doğrulaması tamamlandı; ortam ve kapsam aşağıdaki test matrisindedir.
+[GitHub Releases](https://github.com/LogicalTR/WinDesk/releases/latest) yayımlanmış sürümleri içerir. Bu kaynak sürümünün kurucusu **WinDesk-Setup-0.7.15-x64.exe** dosyasıdır. Türkçe kurucu yalnız mevcut kullanıcıya kurar; masaüstü/Başlat kısayollarını, klasik sağ tık menüsünü ve isteğe bağlı Windows başlangıcını hazırlar. Hedef sistem Windows 10 22H2 (19045) ve üzeri, x64'tür. Yayın paketi .NET çalışma zamanını içerir. Önceki sürümlerin Windows 10 sanal makine sonuçları aşağıdaki tabloda yer alır. 0.7.15 için temiz Windows 10 kurulumu ayrıca sınanmalıdır.
 
 Kurulumun son ekranındaki **ByBrowser'ı da indirmek ister misiniz? (İndir ve kurulumu başlat)** seçeneği varsayılan olarak kapalıdır. Kendiniz seçip **Bitti**'ye bastığınızda [ByBrowser'ın resmi yayınından](https://github.com/LogicalTR/ByBrowser-Releases/releases/latest) en güncel kararlı x64 kurucu doğrudan indirilir. Dosya boyutu ve SHA-256 değeri doğrulanınca ByBrowser kurulum sihirbazı otomatik açılır. İndirmek istemiyorsanız seçeneği kapalı bırakın. İlerleme penceresinde iptal, yeniden deneme ve **Dosyayı göster** bulunur. Sessiz WinDesk kurulumunda ByBrowser indirilmez. Dosyalar `%LOCALAPPDATA%\WinDesk\Downloads\ByBrowser` altında tutulur. Bu akış çalışan WinDesk'ten bağımsızdır ve kullanıcı düzenini açmaz.
 
 ByBrowser sürüm sorgusu GitHub API sınırına (403/429) takılırsa resmi **Latest** bağlantısının yönlendirdiği kararlı sürüm kullanılır. O sürümün `.sha256` dosyası ve kurucu boyutu doğrudan yayın dosyalarından alınır; indirme ve kurulum öncesi doğrulama aynı şekilde uygulanır. Sürüm numarası sabitlenmez ve hesap/token gerekmez.
 
-Kurulum istemiyorsanız **WinDesk-0.7.14-win-x64.exe** dosyasını doğrudan açın veya ZIP paketini çıkarıp `WinDesk.exe` dosyasını çalıştırın. Paneller başlar; ayrı bir yönetim penceresi açılmaz. Genel tercihlere saat yanındaki **Ayarlar** komutuyla ulaşılır. Kurucunun sağ tık menüsü Windows 10'da **masaüstü sağ tık → WinDesk**, Windows 11'de **Daha fazla seçenek göster → WinDesk** altındadır; aşağıdaki modern menü MSIX adımları geliştiriciler içindir.
+Kurulum istemiyorsanız **WinDesk-0.7.15-win-x64.exe** dosyasını doğrudan açın veya ZIP paketini çıkarıp `WinDesk.exe` dosyasını çalıştırın. Paneller başlar; ayrı bir yönetim penceresi açılmaz. Genel tercihlere saat yanındaki **Ayarlar** komutuyla ulaşılır. Kurucunun sağ tık menüsü Windows 10'da **masaüstü sağ tık → WinDesk**, Windows 11'de **Daha fazla seçenek göster → WinDesk** altındadır; aşağıdaki modern menü MSIX adımları geliştiriciler içindir.
 
 **Ayarlar → Güncellemeleri denetle** ile yeni kararlı sürümü bulun, ardından **Güncellemeyi indir**'e basın. İndirme arka planda yapılır; SHA-256 ve boyut doğrulaması geçmeden kurucu çalıştırılmaz. Onay verdiğinizde düzen kaydedilir, WinDesk kapanır ve Türkçe kurulum sihirbazı açılır. Taşınabilir kullanımda bu seçenek kullanıcı hesabına kurulum yapar; kurulum sonunda yeni WinDesk'i başlatın. Otomatik/sessiz kurulum yapılmaz. 0.7.6 ve daha eski sürümlerde bu düğme yoktur; yeni kurucuyu bir kez elle indirip WinDesk'i kapatarak kurmak gerekir. Güncelleme ve kaldırma `%LOCALAPPDATA%\WinDesk` içindeki düzeni ve saklanan kısayolları silmez. EXE dosyaları henüz Authenticode yayıncı imzası taşımaz; indirme bütünlüğü için `SHA256SUMS.txt` sunulur.
 
@@ -80,7 +90,7 @@ Her hedef sistemde WinDesk kapalıyken `build-release.ps1 -Test` ve temiz bir te
 | Ortam | Doğrulama |
 | --- | --- |
 | Windows 10 Enterprise Evaluation 22H2 x64 (19045.2006) | Docker içinde QEMU/KVM VM, 1280×800 / %100 DPI; global .NET olmadan ve yükseltilmemiş oturumda Setup/açılış/kaldırma, 55 çekirdek, 114 WPF/masaüstü ve 8 gerçek Explorer yeniden başlatma kontrolü geçti. |
-| Windows 11 x64 (26200) | Bu geliştirme ortamında son düzeltmeyle 55 çekirdek ve 114 WPF/masaüstü kontrolü geçti; ayrıntılar RELEASE_NOTES.md içinde. |
+| Windows 11 x64 (26200) | 0.7.15 için 125 çekirdek, 16 not ve hatırlatma, 18 kapanma gecikmesi ve 19 güncelleme arayüzü kontrolü geçti. |
 
 VM kurulumu ve tekrar çalıştırma adımları [tools/vm/README.md](tools/vm/README.md) içindedir. Gerçek masaüstü ekran görüntüsü ve tanılama raporu alındı. Klasik menünün kayıtları ve uygulama komutları otomatik sınanır; Explorer menüsünde elle tıklama, oturum açılışında otomatik başlatma, sanal masaüstleri ve karma DPI monitörleri ayrıca doğrulanmalıdır. Normal testlerin bağlantı kaybı simülasyonuna ek olarak VM'de açıkça seçilen `--explorer-restart-test`, gerçek Explorer sürecini yeniden başlatır.
 

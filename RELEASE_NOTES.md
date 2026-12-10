@@ -1,3 +1,14 @@
+# WinDesk 0.7.15
+
+**NOTLAR** bölümü, gruplar kapandığında da görünür kalır. İlk birleşik alanın altında, birleşik alan yoksa ilk panelde yer alır.
+
+- **+** ile renkli not ekleyin. Belirli bir tarih ve saat seçin veya kaç saat ve dakika sonra hatırlatılacağını yazın.
+- Zamanı gelen not, panelde ve ekranın sağ altında sarı çerçeveli bir kartla gösterilir. Kartı 5, 10 veya 15 dakika erteleyebilir ya da tamamlayabilirsiniz. WinDesk kapalıyken kaçırılan hatırlatmalar sonraki açılışta görünür.
+- Notu panel dışına sürükleyerek ayrı bir pencerede tutun. Tamamlanan notlara geçmiş simgesinden ulaşın.
+- **Ayarlar → Yedekle / Geri yükle** ile notları, panel düzenini ve kısayol kopyalarını birlikte taşıyın. Notlar ve yedekler şifrelenmeden saklanır.
+
+Güncellemek için **Ayarlar → Güncellemeleri denetle** yolunu izleyin veya `WinDesk-Setup-0.7.15-x64.exe` dosyasını indirin. Mevcut gruplar ve kısayollar korunur.
+
 # WinDesk 0.7.14
 
 Ctrl + Shift'in zamanla çalışmayı bırakması ve masaüstüne dönen panel başlıklarının kaybolması düzeltildi.

@@ -1,8 +1,9 @@
 WinDesk — Gizlilik ve kurulum bilgileri
 
 WinDesk telemetri, reklam ölçümü veya otomatik hata raporu göndermez. Masaüstü
-düzeni, kısayol kopyaları, ayarlar ve yerel tanılama bilgileri bilgisayarınızda
+düzeni, kısayol kopyaları, notlar, hatırlatmalar, ayarlar ve tanılama bilgileri bilgisayarınızda
 tutulur; bu dosyalar WinDesk tarafından bir sunucuya yüklenmez.
+Notlar ve seçtiğiniz konuma kaydedilen .windesk yedekleri şifrelenmez.
 
 Ayarlar'dan güncelleme denetimi veya indirme istediğinizde GitHub'a bağlantı
 kurulur. Kurulumun son ekranındaki ByBrowser seçeneği başlangıçta kapalıdır.
