@@ -5,12 +5,12 @@ Windows 10 ve 11 için masaüstü grupları, akordiyon panelleri ve sürükle-b�
 
 ## İndir
 
-**Güncel sürüm: 0.7.15** · [Sürüm notları](https://github.com/LogicalTR/WinDesk/releases/tag/v0.7.15)
+**Güncel sürüm: 0.7.16** · [Sürüm notları](https://github.com/LogicalTR/WinDesk/releases/tag/v0.7.16)
 
-- [Türkçe kurulum](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.15/WinDesk-Setup-0.7.15-x64.exe)
-- [Taşınabilir EXE](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.15/WinDesk-0.7.15-win-x64.exe)
-- [Taşınabilir ZIP ve kullanım kılavuzu](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.15/WinDesk-0.7.15-win-x64.zip)
-- [SHA-256 doğrulama listesi](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.15/SHA256SUMS.txt)
+- [Türkçe kurulum](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.16/WinDesk-Setup-0.7.16-x64.exe)
+- [Taşınabilir EXE](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.16/WinDesk-0.7.16-win-x64.exe)
+- [Taşınabilir ZIP ve kullanım kılavuzu](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.16/WinDesk-0.7.16-win-x64.zip)
+- [SHA-256 doğrulama listesi](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.16/SHA256SUMS.txt)
 
 Windows 10 22H2 (19045) ve üzeri, x64 gerekir. .NET çalışma zamanı dahildir. Bu sürümün EXE ve Setup dosyaları Authenticode ile imzalı değildir. SHA-256 listesi dosya bütünlüğünü doğrular; yayıncı imzasının yerine geçmez.
 
@@ -19,6 +19,8 @@ Kurulumun son ekranında **ByBrowser'ı da indirmek ister misiniz? (İndir ve ku
 ## Notlar ve hatırlatmalar
 
 **NOTLAR** bölümü gruplar kapansa bile açık kalır. **+** ile not ekleyin, bir süre veya tarih ve saat seçin. Zamanı geldiğinde sarı karttan erteleyin veya tamamlayın. Notları ayrı bir pencerede tutabilir, **Ayarlar** üzerinden düzeninizle birlikte yedekleyebilirsiniz.
+
+Üçten fazla not varsa geçmiş simgesinin solundaki aşağı okla listeyi genişletin. Yukarı okla ilk üç nota dönün. Aynı ok tamamlanan notlar listesinde de çalışır. Ekrana sığmayan notlara kaydırarak ulaşabilirsiniz.
 
 ## Kullanım ve güncelleme
 
@@ -42,10 +44,10 @@ Masaüstü menüsü Windows 10'da **Sağ tık → WinDesk**, Windows 11'de **Sa�
 
 ## Kaynak kodu
 
-WinDesk MIT lisanslıdır. Kaynak kodu, testler ve derleme akışı [v0.7.15 etiketinde](https://github.com/LogicalTR/WinDesk/tree/v0.7.15) incelenebilir; [sürümle eşleşen kaynak ZIP'i](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.15/WinDesk-0.7.15-source.zip) de yayın dosyalarındadır. Eski, yalnız dağıtım README'si içeren etiketlerin otomatik kaynak arşivi yerine ilgili sürümün ekli kaynak ZIP'ini kullanın.
+WinDesk MIT lisanslıdır. Kaynak kodu, testler ve derleme akışı [v0.7.16 etiketinde](https://github.com/LogicalTR/WinDesk/tree/v0.7.16) incelenebilir; [sürümle eşleşen kaynak ZIP'i](https://github.com/LogicalTR/WinDesk/releases/download/v0.7.16/WinDesk-0.7.16-source.zip) de yayın dosyalarındadır. Eski, yalnız dağıtım README'si içeren etiketlerin otomatik kaynak arşivi yerine ilgili sürümün ekli kaynak ZIP'ini kullanın.
 
 ## Code signing policy
 
-[İmzalama politikası ve ekip rolleri](https://github.com/LogicalTR/WinDesk/blob/v0.7.15/CODE_SIGNING.md) · [Gizlilik](https://github.com/LogicalTR/WinDesk/blob/v0.7.15/packaging/PRIVACY.txt).
+[İmzalama politikası ve ekip rolleri](https://github.com/LogicalTR/WinDesk/blob/v0.7.16/CODE_SIGNING.md) · [Gizlilik](https://github.com/LogicalTR/WinDesk/blob/v0.7.16/packaging/PRIVACY.txt).
 SignPath Foundation entegrasyonu hazırlanmıştır; kabul ve ilk imzalı yayın henüz tamamlanmamıştır. Geçmiş imzasız dosyalar geriye dönük imzalanmaz.
 <!-- windesk-release:end -->
