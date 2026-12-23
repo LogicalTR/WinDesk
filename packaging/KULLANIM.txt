@@ -37,6 +37,9 @@ KULLANIM
 - Panel başlığına yaklaşınca grup açılır; raptiye açık kalmasını sağlar.
 - Kısayolları sürükleyip gruba bırakın.
 - Grup başlıklarını sürükleyerek grupları birleştirin veya ayırın.
+- NOTLAR bölümünde üçten fazla not varsa geçmiş simgesinin solundaki
+  aşağı okla listeyi genişletin. Yukarı okla ilk üç nota dönün.
+  Aynı ok tamamlanan notlar listesinde de çalışır.
 - Windows 10: masaüstü sağ tık > WinDesk.
 - Windows 11: masaüstü sağ tık > Daha fazla seçenek göster > WinDesk.
 

@@ -15,6 +15,12 @@ Windows 10 22H2 (19045) ve üzeri, x64 gerekir. .NET çalışma zamanı dahildir
 
 Kurulumun son ekranında **ByBrowser'ı da indirmek ister misiniz? (İndir ve kurulumu başlat)** seçeneği vardır. Varsayılan olarak kapalıdır; kendiniz seçip **Bitti**'ye bastığınızda [ByBrowser'ın en güncel kararlı sürümü](https://github.com/LogicalTR/ByBrowser-Releases/releases/latest) doğrudan indirilir. Dosya doğrulanınca ByBrowser kurulum sihirbazı otomatik açılır. İndirmek istemiyorsanız seçeneği kapalı bırakın. İlerleme penceresinde iptal, yeniden deneme ve **Dosyayı göster** bulunur. Sessiz WinDesk kurulumunda ByBrowser indirilmez.
 
+## Notlar ve hatırlatmalar
+
+**NOTLAR** bölümü gruplar kapansa bile açık kalır. **+** ile not ekleyin, bir süre veya tarih ve saat seçin. Zamanı geldiğinde sarı karttan erteleyin veya tamamlayın. Notları ayrı bir pencerede tutabilir, **Ayarlar** üzerinden düzeninizle birlikte yedekleyebilirsiniz.
+
+Üçten fazla not varsa geçmiş simgesinin solundaki aşağı okla listeyi genişletin. Yukarı okla ilk üç nota dönün. Aynı ok tamamlanan notlar listesinde de çalışır. Ekrana sığmayan notlara kaydırarak ulaşabilirsiniz.
+
 ## Kullanım ve güncelleme
 
 **Ctrl + Shift** ile tüm panelleri öne getirin; tekrar kullanınca masaüstüne geri gönderin. Grup başlığına tıklamak seçilen grubu hemen açar; başlıkları sürükleyerek sıralama ve ayırma kullanılmaya devam eder.

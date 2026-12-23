@@ -14,11 +14,17 @@ namespace WinDesk.App;
 
 internal sealed class NotesFooter : Border
 {
+    private const int PreviewRows = 3;
+    private const double HeaderHeight = 42;
     private readonly DesktopPanel _owner;
     private readonly StackPanel _rows = new();
     private readonly ScrollViewer _list = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     private readonly List<ReminderCard> _cards = new();
     private readonly Button _history;
+    private readonly Button _toggle;
+    private bool _expanded;
+    private double _previewHeight, _fullHeight;
+    internal double RequestedHeight => _expanded ? _fullHeight : _previewHeight;
     internal void UseScrollTemplate(ControlTemplate template) => _list.Template = template;
     private bool _showHistory;
     private Guid? _firstDue;
@@ -49,6 +55,14 @@ internal sealed class NotesFooter : Border
         });
         _history.FontFamily = new FontFamily("Segoe MDL2 Assets");
         DockPanel.SetDock(_history, Dock.Right); header.Children.Add(_history);
+        _toggle = ActionButton("", "", () => {
+            _expanded = !_expanded;
+            _list.ScrollToTop();
+            UpdateToggle();
+            owner.UpdateSize(clampPosition: true);
+        });
+        _toggle.Foreground = Brush("#93E7D5");
+        DockPanel.SetDock(_toggle, Dock.Right); header.Children.Add(_toggle);
         header.Children.Add(new System.Windows.Shapes.Path { Data = Geometry.Parse("M1,1 H15 V11 L11,15 H1 Z M10,15 V10 H15"),
             Stroke = Brush("#93E7D5"), StrokeThickness = 1.5, StrokeLineJoin = PenLineJoin.Round, Margin = new Thickness(7, 0, 1, 0), VerticalAlignment = VerticalAlignment.Center });
         header.Children.Add(new TextBlock { Text = "NOTLAR", VerticalAlignment = VerticalAlignment.Center,
@@ -56,6 +70,17 @@ internal sealed class NotesFooter : Border
         DockPanel.SetDock(header, Dock.Top); body.Children.Add(header);
         _list.Content = _rows; body.Children.Add(_list); Child = body;
         Refresh(DateTimeOffset.Now);
+        Height = RequestedHeight;
+    }
+
+    private void UpdateToggle()
+    {
+        bool canExpand = _fullHeight > _previewHeight;
+        if (!canExpand) _expanded = false;
+        _toggle.Visibility = canExpand ? Visibility.Visible : Visibility.Collapsed;
+        _toggle.Content = new TextBlock { FontFamily = _history.FontFamily, Text = _expanded ? "\uE70E" : "\uE70D" };
+        _toggle.ToolTip = _expanded ? "Daha az göster" : "Daha fazla göster";
+        AutomationProperties.SetName(_toggle, (string)_toggle.ToolTip);
     }
 
     internal void Refresh(DateTimeOffset now)
@@ -69,7 +94,7 @@ internal sealed class NotesFooter : Border
         _history.Foreground = Brush(_showHistory ? "#93E7D5" : "#A4AFC1");
         _rows.Children.Clear(); _cards.Clear();
         var notes = _showHistory ? Controller.History.ToList() : active;
-        double height = 0;
+        _previewHeight = _fullHeight = HeaderHeight;
         foreach (var note in notes)
         {
             FrameworkElement row;
@@ -79,16 +104,17 @@ internal sealed class NotesFooter : Border
                 _cards.Add(card); row = card;
             }
             else row = BuildRow(note, now);
-            if (_rows.Children.Count < 3) height += row.Height;
+            if (_rows.Children.Count < PreviewRows) _previewHeight += row.Height;
+            _fullHeight += row.Height;
             _rows.Children.Add(row);
         }
         if (!Controller.NotesAvailable || _showHistory && notes.Count == 0)
         {
             _rows.Children.Add(new TextBlock { Text = Controller.NotesAvailable ? "Tamamlanan not yok" : "Not dosyası okunamadı",
                 Foreground = Brush("#B9C5D6"), Margin = new Thickness(7, 4, 0, 0) });
-            height = 28;
+            _previewHeight = _fullHeight = HeaderHeight + 28;
         }
-        Height = 42 + height;
+        UpdateToggle();
     }
 
     internal void UpdateTimes(DateTimeOffset now)

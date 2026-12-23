@@ -1,3 +1,14 @@
+# WinDesk 0.7.16
+
+**Notlar listesini genişletip daraltabilirsiniz.** Üçten fazla not olduğunda geçmiş simgesinin solunda bir ok görünür.
+
+- Aşağı oka basarak daha fazla not gösterin. Yukarı oka basarak ilk üç nota dönün.
+- Aynı ok tamamlanan notlar listesinde de çalışır. Ekrana sığmayan notlara kaydırarak ulaşabilirsiniz.
+
+Güncellemek için **Ayarlar → Güncellemeleri denetle** yolunu izleyin veya `WinDesk-Setup-0.7.16-x64.exe` dosyasını indirin. Mevcut notlarınız, gruplarınız ve kısayollarınız korunur.
+
+**İmza bilgisi** — Bu sürümün EXE ve Setup dosyaları Authenticode ile imzalanmadı. Windows bilinmeyen yayıncı uyarısı gösterebilir. Dosyaların bütünlüğünü `SHA256SUMS.txt` ile kontrol edebilirsiniz. [İmzalama politikası](https://github.com/LogicalTR/WinDesk/blob/v0.7.16/CODE_SIGNING.md)
+
 # WinDesk 0.7.15
 
 **NOTLAR** bölümü, gruplar kapandığında da görünür kalır. İlk birleşik alanın altında, birleşik alan yoksa ilk panelde yer alır.

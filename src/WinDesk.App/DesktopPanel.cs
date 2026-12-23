@@ -268,7 +268,8 @@ public sealed class DesktopPanel : UserControl, IDisposable
     {
         foreach (var section in _sections)
             section.SetExpanded(section.Model.IsPinned || section.Model.Id == ActiveSectionId || section.Model.Id == _shortcutSourceSectionId, animate);
-        double targetHeight = FrameHeight + _sections.Sum(s => s.Model.IsPinned || s.Model.Id == ActiveSectionId || s.Model.Id == _shortcutSourceSectionId ? s.OpenHeight : 44);
+        // Notes can reclaim space as a group closes, so use their requested height for the final position.
+        double targetHeight = 2 + (Footer?.RequestedHeight ?? 0) + _sections.Sum(s => s.IsExpanded ? s.OpenHeight : 44);
         ClampPosition(targetHeight);
     }
 
@@ -291,15 +292,23 @@ public sealed class DesktopPanel : UserControl, IDisposable
     {
         if (_closed || Footer == null) return;
         Footer.Refresh(now);
-        ClampPosition(FrameHeight + _sections.Sum(s => s.Height));
-        UpdateSize();
+        UpdateSize(clampPosition: true);
     }
 
-    internal void UpdateSize()
+    internal void UpdateSize(bool clampPosition = false)
     {
         if (_closed || _sections.Count == 0) return;
-        double fullHeight = FrameHeight + _sections.Sum(s => s.Height);
+        double sectionsHeight = _sections.Sum(s => s.Height);
         double maximumHeight = MaximumHeight;
+        if (Footer != null)
+        {
+            // The notes and groups scroll independently. Leave room for both on short screens.
+            double available = maximumHeight - 2;
+            double reserved = Math.Min(sectionsHeight, Math.Max(44, available / 2));
+            Footer.Height = Math.Min(Footer.RequestedHeight, available - reserved);
+        }
+        double fullHeight = FrameHeight + sectionsHeight;
+        if (clampPosition) ClampPosition(fullHeight);
         _viewport.VerticalScrollBarVisibility = fullHeight > maximumHeight
             ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
         Height = Math.Min(fullHeight, maximumHeight);
